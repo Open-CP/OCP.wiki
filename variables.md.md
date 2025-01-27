@@ -1,4 +1,4 @@
-variable Class
+# variable Class
 
 variable Class is a fundamental component in our graph modeling framework. This class includes information about a variable, including its size, value, and unique identifier, and provides methods for managing and displaying variable properties.
 
