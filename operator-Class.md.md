@@ -22,6 +22,7 @@ Returns the name of the operator's class.
 ```python
 op = Operator(input_vars=[var1, var2], output_vars=[var3], ID="op1")
 print(op.display())  # Output: Operator
+```
 
 ### `get_var_ID(in_out, index, index2=None, unroll=False)`
 
@@ -55,3 +56,4 @@ print(output_id)  # Expected Output: "out_1"
 # Here the second parameter index2 is used for nested structures
 nested_input_id = op.get_var_ID('in', 0, 1, unroll=False)
 print(nested_input_id)  # Output depends on nested structure and ID compression
+```
