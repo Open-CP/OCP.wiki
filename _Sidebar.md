@@ -8,9 +8,9 @@
 - [Overview of OCP](./Overview-OCP.md)  
 
 ## **Core Components**
-- [variable Class](./variable-Class.md)  
-- [operator Class](./operator-Class.md)  
-- [primitives Class](./primitives-Class.md) 
+- [variables](./variables.md)  
+- [operators](./operators.md)  
+- [primitives](./primitives.md) 
 
 ## **Cryptanalysis**
 - [attacks](./attacks.md)  
