@@ -9,3 +9,16 @@ The "operator class" is a fundamental component in our graph modeling framework,
 - **`ID`**: Unique identifier string for the operator.
 
 ---
+
+## Methods
+
+### **`display()`**
+Returns the name of the operator's class.
+
+#### **Outputs**:
+- Returns a string representing the name of the operator's class.
+
+#### **Example**:
+```python
+op = Operator(input_vars=[var1, var2], output_vars=[var3], ID="op1")
+print(op.display())  # Output: Operator
