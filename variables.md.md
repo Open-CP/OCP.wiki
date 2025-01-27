@@ -4,14 +4,14 @@ variable Class is a fundamental component in our graph modeling framework. This 
 
 ---
 
-# **Attributes**
+## **Attributes**
 - **`bitsize`**: An integer representing the size of the variable in bits.
 - **`value`**: The current value of the variable (default is `None` if not set).
 - **`ID`**: A unique identifier string for the variable.
 
 ---
 
-# **Methods**
+## **Methods**
 
 ### **`display_value(representation='binary')`**
 Displays the value of the variable in a specified format.
