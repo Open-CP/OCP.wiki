@@ -1,4 +1,4 @@
-# Operator Class
+# 'Operator' Class
 
 The "Operator class" is a fundamental component in our graph modeling framework, which represents a constraint/operator object. It represents a type of node that can only be linked to Variable nodes, handling operations or constraints between groups of variables.
 
