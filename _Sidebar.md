@@ -10,6 +10,8 @@
 ## **Core Components**
 - [variables](./variables.md)  
 - [operators](./operators.md)  
+
+## **Core Components**
 - [primitives](./primitives.md) 
 
 ## **Cryptanalysis**
