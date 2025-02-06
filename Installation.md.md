@@ -15,4 +15,7 @@ To check if Python and pip are installed, run:
 ```bash
 python3 --version
 pip --version
-、、、
+
+
+## Step 1: Clone the Repository
+
