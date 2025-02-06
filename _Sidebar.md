@@ -3,7 +3,6 @@
 # **Automated Cryptanalysis Tool -- OCP**
 
 ## **Getting Started**
-- [Introduction](./Introduction.md)  
 - [Installation](./Installation.md)  
 - [Overview of OCP](./Overview-OCP.md)  
 
