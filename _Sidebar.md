@@ -17,10 +17,6 @@
 
 ## **Cryptanalysis**
 - [attacks](./attacks.md)  
-- [attacks_simon](./attacks-rocca.md)  
-- [attacks_speck](./attacks-rocca.md)  
-- [attacks_aes](./attacks-ase.md)  
-- [attacks_rocca](./attacks-rocca.md)  
 
 ## **FAQs**
 - [Frequently Asked Questions](./FAQs.md)  
