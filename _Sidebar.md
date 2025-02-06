@@ -10,7 +10,7 @@
 ## **Core Components**
 - [variables](./variables.md)  
 - [operators](./operators.md)  
--- [operators](./operators.md)  
+-- [operators1](./operators1.md)  
 
 ## **Primitives**
 - [primitives](./primitives.md) 
