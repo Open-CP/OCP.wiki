@@ -1,19 +1,19 @@
 # Installation
 
-This guide provides step-by-step instructions for installing the **Open Cryptanalysis Platform (OCP).**
+This guide provides detailed instructions for installing the Open Cryptanalysis Platform (OCP), ensuring that you can get up and running with all necessary dependencies and libraries.
 
 ## Prerequisites
 
 Before installing OCP, ensure that you have the following dependencies installed:
 
-- **Python 3.8+**
-- **pip** (Python package manager)
+- **Python 3.8+** 
+- **pip** (Python package manager, used to install Python libraries)
 - **Git** (to clone the repository)
 
 
 ## Step 1: Clone the Repository
 
-To obtain the latest version of OCP, run:
+Clone the OCP repository to get the latest version:
 ```bash
 git clone https://github.com/Open-CP/OCP.git
 cd OCP
@@ -22,21 +22,91 @@ cd OCP
 
 ## Step 2: Install Required Libraries  
 
-OCP depends on several Python libraries. Ensure you have the following dependencies installed:  
+OCP depends on several Python libraries for its operations. Ensure you have the following dependencies installed:  
 
-- **numpy** – (Numerical computations and matrix operations)  
-- **pyeda** – (Boolean algebra and logic synthesis, used to model S-box with `espresso_tts`)  
-- **gurobipy** – (Gurobi solver to solve MILP models)  
-- **pysat** – (CryptoMiniSat solver to solve SAT models)  
 
-To install the necessary Python libraries, run:  
+### 1. **NumPy**
 
+NumPy is crucial for scientific computing, providing support for large, multi-dimensional arrays and matrices.
+
+**Installation Command:**
 ```bash
 pip install numpy
-pip install pyeda
-pip install gurobipy
-pip install pysat
 ```
+
+**Test to Verify Installation:**
+
+    import numpy as np
+    print(np.array([1, 2, 3, 4]))
+
+For more details, see [NumPy website](https://numpy.org/).
+
+### 2. **PyEDA**
+
+PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used to model S-box with `espresso_tts` in our tool.
+
+**Installation Command:**
+```bash
+pip install pyeda
+```
+**Test to Verify Installation:**
+```bash
+from pyeda.inter import *
+expr1 = expr('a & b')
+print(expr1.simplify())
+```
+
+For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
+
+## 3. **Gurobi**
+
+Gurobi is a powerful solver for mathematical optimization, used to solve MILP models in our tool.
+
+**Installation Command:**
+```bash
+python -m pip install gurobipy
+```
+
+**Test to Verify Installation:**
+```bash
+from gurobipy import Model
+m = Model()
+x = m.addVar(name="x")
+m.update()
+print("Variable x created.")
+```
+
+For more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
+
+## 4. **Python-SAT**
+
+Python-SAT is a modern toolset designed for working with Boolean Satisfiability (SAT). Within our tool, the CryptoMiniSat solver is specifically used to solve SAT models.
+
+**Installation Command:**
+```bash
+pip install python-sat
+```
+
+**Test to Verify Installation:**
+
+```bash
+from pysat.solvers import CryptoMinisat
+from pysat.formula import CNF
+cnf = CNF()
+cnf.append([1, -2])
+solver = CryptoMinisat()
+solver.append_formula(cnf.clauses)
+result = solver.solve()
+print("SAT Solver result:", result)
+```
+
+For more details, see [Python-SAT GitHub page](https://github.com/pysathq/pysat).
+
+### Notes
+
+- Ensure your Python environment is set up and activated before running these commands.
+- Using a virtual environment (recommended) helps in isolating and managing dependencies effectively.
+
 
 ## Usage
 Once the package is installed, you can use it in Python with:
