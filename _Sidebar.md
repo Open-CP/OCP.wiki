@@ -13,18 +13,19 @@
 -- [Sbox](./Sbox.md)  
 -- [BitwiseXOR](./BitwiseXOR.md)  
 
-## **Primitives**
-- [primitives](./primitives.md) 
---[Permutation](./Permutation.md) 
----[Skinny_permutation](./Skinny_permutation.md) 
----[Speck_permutation](./Speck_permutation.md) 
----[Simon_permutation](./Simon_permutation.md) 
----[ASCON_permutation](./ASCON_permutation.md) 
----[GIFT_permutation](./GIFT_permutation.md) 
----[AES_permutation](./AES_permutation.md) 
----[Rocca_AD_permutation](./Rocca_AD_permutation.md) 
---[Block_cipher](./Block_cipher.md) 
----[Skinny_block_cipher](./Skinny_block_cipher.md) 
+## **Primitives**  
+- [Primitives](./primitives.md)  
+  - [Permutation](./Permutation.md)  
+    - [Skinny Permutation](./Skinny_permutation.md)  
+    - [Speck Permutation](./Speck_permutation.md)  
+    - [Simon Permutation](./Simon_permutation.md)  
+    - [ASCON Permutation](./ASCON_permutation.md)  
+    - [GIFT Permutation](./GIFT_permutation.md)  
+    - [AES Permutation](./AES_permutation.md)  
+    - [Rocca AD Permutation](./Rocca_AD_permutation.md)  
+  - [Block Cipher](./Block_cipher.md)  
+    - [Skinny Block Cipher](./Skinny_block_cipher.md)  
+
 
 ## **Cryptanalysis**
 - [attacks](./attacks.md)  
