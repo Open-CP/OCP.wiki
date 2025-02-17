@@ -4,7 +4,8 @@
 
 ## **Getting Started**
 - [Installation](./Installation.md)  
-- [Overview](./Overview.md)  
+- [Overview](./Overview.md) 
+- [Starting](./Starting.md)  
 
 ## **Core Components**
 - [variables](./variables.md)  
