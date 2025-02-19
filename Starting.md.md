@@ -61,7 +61,7 @@ Implementations and tests for other operators are similar to those for the `Equa
 ## Test of Primitives
 We demonstrate how to test cryptographic primitives, specifically using the Speck block cipher as an example. This includes variable initialization, cipher instantiation, Python and C code generation, and running tests to verify the cipher's functionality.
 
-Import the necessary modules and instance the speck block cipher:
+Import the necessary modules and instantiate the speck block cipher:
 ```python
 import primitives as prim
 import variables as var
@@ -102,4 +102,18 @@ print('ciphertext', str([hex(i) for i in ciphertext]))
 # ciphertext ['0xa868', '0x42f2']
 ```
 
-    
+---
+## Test of Differential Cryptanalysis
+
+The following example demonstrates how to search for the best differential trail of r-round SPECK by using MILP- and SAT-based methods.
+
+```python
+import attacks
+
+r = 3
+cipher = TEST_SPECK_PERMUTATION(r, version = 32) 
+result = attacks.diff_attacks(r, cipher, model_type="milp") 
+print("result by solving the milp model: ", result)
+result = attacks.diff_attacks(r, cipher, model_type="sat") 
+print("result by solving the sat model: ", result)
+```
