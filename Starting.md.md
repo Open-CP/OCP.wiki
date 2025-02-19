@@ -7,7 +7,6 @@ This guide provides a detailed, step-by-step tutorial on using OCP to implement 
 
 ### Equal Operator
 Below is an example demonstrating how to generate and test the `Equal` operator, implemented in the `TEST_Equal()` function.
-written in `TEST_Equal()` function.
 
   ```python
 import operators as op
