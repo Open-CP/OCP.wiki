@@ -1,29 +1,30 @@
 # Overview of OCP
 
-## Architecture  
+## Symmetric primitives in OCP
 
-OCP consists of **five main components**, each playing a specific role in the cryptanalysis process:
+In OCP, symmetric primitives are systematically described by their states, rounds, layers, and specific positions, and are represented as a series of interconnected components like S-boxes, XOR, and AND.
 
-| File | Description |
-|------|------------|
-| `variables.py` | Implements the variable class, which is used to handle different components of the cryptanalysis process. |
-| `operators.py` | Defines mathematical and logical operators used to model cryptographic primitives. New operators can be added here. |
-| `primitives.py` | Implements various symmetric-key primitives. Users can extend this module by adding new primitives. |
-| `attacks.py` | - Implements multiple cryptanalysis techniques to evaluate cipher security.  support for **differential cryptanalysis (DC)**, **linear cryptanalysis (LC)**, **SAT-based attacks**, and **MILP-based attacks**. Contains various predefined attack implementations that can be applied to cryptographic primitives. |
-| `tool.py` | Main entry point for the tool. This script is used to launch cryptanalysis tasks. Evaluates different cryptanalysis techniques against predefined metrics.  Allows researchers to test their implementations under controlled conditions.  |
+### Component Class
 
----
-## Functionalities
+```mermaid
+graph LR
+    variables --> primitives
+    operators --> primitives
+    style operators fill:#cfc,stroke:#333,stroke-width:2px
+    style primitives fill:#fcc,stroke:#333,stroke-width:2px
+    style variables fill:#cff,stroke:#333,stroke-width:2px
+```
+In OCP, primitives are implemented across three Python files, each corresponding to a specific class that plays a role in the cryptographic system:
 
-OCP supports multiple cryptographic operations, algorithms, and attack techniques. The table below summarizes the **currently implemented functionalities**:
-OCP supports a wide range of **cryptographic operations, ciphers, and attack techniques**. 
+| File | Class | Description |
+|------|------------|------------|
+| `variables.py` | Variable |Implements the Variable class, which forms essential components of primitives.. |
+| `operators.py` | Operator, Equal, Sbox, Matrix, etc. | Defines operators commonly used in cryptographic primitives. Users can extend this module by adding new operators. |
+| `primitives.py` | State, Primitive, Permutation, Skinny_permutation, Block_cipher, Skinny_block_cipher, etc.|Manages the implementation of various symmetric-key primitives. Users can extend this module by adding new primitives. |
 
-For each operation, the corresponding **Python and C code** is provided alongside the supported **MILP, SAT, and CP models**.  
-Within these models, **variant model versions** (e.g., `diff_0`, `truncated_diff`) are detailed in the individual operation sections.  
-
-### **1. Supported Cryptographic Operations**  
- 
-The table below summarizes the **currently implemented operations**.  
+#### **1. Supported Cryptographic Operators**  
+OCP supports multiple cryptographic operators. For each operator, the corresponding **Python code, C code, MILP model, SAT model, and CP model** are implemented. The tool also supports various model versions (e.g., `diff_0`, `truncated_diff`) for each operation, which are detailed described in the respective sections. 
+The table below summarizes the currently implemented operators:  
 
 | Operations    |Code       | MILP Model | SAT Model  | CP Model   |
 |---------------|-----------|-----------|-----------|-----------|
@@ -42,33 +43,46 @@ The table below summarizes the **currently implemented operations**.
 | **ConstantAdd-modadd** | ✅ Python ✅ C   | ❌ | ❌ | ❌ |
 | **ModMul**    | ✅ Python ✅ C   | ❌ | ❌ | ❌ |
 
-**Note:** The tool supports specific **model_version** for each operation, e.g., `diff_0` and `diff_1` for modeling in differential cryptanalysis, which are described in their respective sections.
+**Notes**: Users can define and integrate their operators into the framework.
 
-### 2. Supported Primitives  
 
-The table below summarizes the **currently implemented ciphers**.  
+#### 2. Supported Symmetric Primitives  
+OCP supports a wide range of symmetric primitives. The table below summarizes the currently implemented ciphers.  
 
 | Cipher | Type | Description|
 |--------|------|------|
 | SPECK  | Permutation, Block Cipher |
-| AES    | Block Cipher |
+| SIMON  | Permutation, Block Cipher |
+| AES    | Permutation, Block Cipher |
+| ASCON  | Permutation |
+| SKINNY | Permutation, Block Cipher |
 | GIFT   | Lightweight Block Cipher |
+| ROCCA_AD | Permutation |
 | Custom | User-defined Ciphers | Extendable |
 
-Users can **define and integrate** their own cipher structures into the framework.
+**Notes**: Users can define and integrate their ciphers into the framework.
 
-### 3. Supported Cryptanalysis Techniques  
+## Cryptanalysis Techniques
+
+| `attacks.py` | - Implements multiple cryptanalysis techniques to evaluate cipher security.  support for **differential cryptanalysis (DC)**, **linear cryptanalysis (LC)**, **SAT-based attacks**, and **MILP-based attacks**. Contains various predefined attack implementations that can be applied to cryptographic primitives. |
+| **SAT-Based Cryptanalysis** | Uses Boolean SAT solvers to attack cryptographic structures. | Planned |
+| **MILP-Based Cryptanalysis** | Formulates cryptanalysis problems as MILP models. | Planned |
 
 OCP has implemented several widely used cryptanalysis techniques, including:  
 
-| Attack Type | Description | Status |
-|------------|------------|--------|
-| **Differential Cryptanalysis (DC)** | Finds differential characteristics in ciphers. | Implemented |
-| **Linear Cryptanalysis (LC)** | Evaluates linear approximations of cipher behavior. | Planned |
-| **SAT-Based Cryptanalysis** | Uses Boolean SAT solvers to attack cryptographic structures. | Planned |
-| **MILP-Based Cryptanalysis** | Formulates cryptanalysis problems as MILP models. | Planned |
-| **Integral Cryptanalysis** | Studies integral properties of cipher structures. | Planned |
-| **Zero-Correlation Linear Cryptanalysis** | Analyzes ciphers using zero-correlation linear approximations. | Planned |
+| Attack Type | Description | Method | Status |
+|------------|------------|--------|--------|
+| **Differential Cryptanalysis** | Search for differential characteristics with the highest probabilities. <br> Search for the minimal number of active S-boxes. <br> Search for the best truncated differential characteristics. | MILP, SAT | Implemented |
+| **Linear Cryptanalysis** | . | | Planned |
+| **Integral Cryptanalysis** | . | | Planned |
+| **Impossible Differential Cryptanalysis** | . | | Planned |
+| **Zero-Correlation Linear Cryptanalysis** | . | | Planned |
+
+---
+## Functionalities
+| `tool.py` | Main entry point for the tool. This script is used to launch cryptanalysis tasks. Evaluates different cryptanalysis techniques against predefined metrics.  Allows researchers to test their implementations under controlled conditions.  |
+
+The table below summarizes the **currently implemented functionalities**:
 
 
 ---
