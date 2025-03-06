@@ -5,7 +5,8 @@
 ## **Getting Started**
 - [Installation](./Installation.md)  
 - [Overview](./Overview.md) 
-- [Starting](./Starting.md)  
+- [Starting for users](./StartingUsers.md)  
+- [Starting for contributors](./StartingContributors.md)  
 
 ## **Core Components**
 - [variables](./variables.md)  
