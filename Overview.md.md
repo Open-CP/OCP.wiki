@@ -17,9 +17,13 @@ Below is a diagram illustrating how these components are interconnected within O
 graph LR
     variables --> primitives
     operators --> primitives
+    primitives --> attacks
+    solving --> attacks
     style operators fill:#cfc,stroke:#333,stroke-width:2px
     style primitives fill:#fcc,stroke:#333,stroke-width:2px
     style variables fill:#cff,stroke:#333,stroke-width:2px
+    style attacks fill:#caf,stroke:#333,stroke-width:2px
+    style solving fill:#faf,stroke:#333,stroke-width:2px
 ```
 
 ### **1. Supported Cryptographic Operators**  
