@@ -108,13 +108,6 @@ For more details, see [Python-SAT GitHub page](https://github.com/pysathq/pysat)
 - Using a virtual environment (recommended) helps in isolating and managing dependencies effectively.
 
 
-## Usage
-Once the package is installed, you can use it in Python with:
-```bash
-
-```
-
-
 
 
 
