@@ -1,64 +1,77 @@
 # Quick Start Guide
 
-This guide provides a detailed, step-by-step tutorial on using OCP to implement various functionalities, including Python and C code implementations, as well as MILP and SAT models. All these features are integrated within `tool.py`.
+This guide provides a detailed, step-by-step tutorial on using OCP to implement various functionalities, including Python and C code implementations, as well as MILP and SAT models. All these features are integrated within `OCP.py`.
 
 ---
-## Test of Primitives
-We demonstrate how to test cryptographic primitives, specifically using the Speck block cipher as an example. This includes variable initialization, cipher instantiation, Python and C code generation, and running tests to verify the cipher's functionality.
+## Implementation of Primitives
+Take Speck block cipher as an example, we demonstrate the implementation of cryptographic primitives within OCP. This includes variable initialization, cipher instantiation, Python and C code generation, and a visual figure of the primitive.
 
-Import the necessary modules and instantiate the speck block cipher:
+1. Import the necessary modules and instantiate the speck block cipher.
 ```python
-import primitives as prim
-import variables as var
 import os
+import primitives.speck as speck
+import variables.variables as var
+import implementations.implementations as imp 
+import visualisations.visualisations as vis 
+
 
 p_bitsize, k_bitsize, word_size, m = 32, 64, 16, 4
 my_plaintext, my_key, my_ciphertext = [var.Variable(word_size,ID="in"+str(i)) for i in range(2)], [var.Variable(word_size,ID="k"+str(i)) for i in range(m)], [var.Variable(word_size,ID="out"+str(i)) for i in range(2)]
-cipher = prim.Speck_block_cipher(f"SPECK{p_bitsize}_{k_bitsize}", version, my_plaintext, my_key, my_ciphertext, nbr_rounds=r)
+cipher = speck.Speck_block_cipher(f"SPECK{p_bitsize}_{k_bitsize}", version, my_plaintext, my_key, my_ciphertext, nbr_rounds=r)
 ```
 
-Generate and save Python and C code for both the standard and unrolled versions of the cipher. Additionally, generate a visual representation of the cipher's structure:
+2. Generate and save Python and C code to implement the primitive encryption in both standard and unrolled versions.
 ```python
 # Ensure the directory for storing files exists
 os.makedirs("files", exist_ok=True)    
 
 # Generate Python and C code files
-cipher.generate_code("files/" + cipher.name + ".py", "python")
-cipher.generate_code("files/" + cipher.name + "_unrolled.py", "python", True)
-cipher.generate_code("files/" + cipher.name + ".c", "c")
-cipher.generate_code("files/" + cipher.name + "_unrolled.c", "c", True)
-
-# Generate a PDF diagram of the cipher
-cipher.generate_figure("files/" + cipher.name + ".pdf")
+imp.generate_implementation(cipher,"files/" + cipher.name + ".py", "python")
+imp.generate_implementation(cipher,"files/" + cipher.name + "_unrolled.py", "python", True)
+imp.generate_implementation(cipher,"files/" + cipher.name + ".c", "c")
+imp.generate_implementation(cipher,"files/" + cipher.name + "_unrolled.c", "c", True)
 ```
 
-Import the generated Python code and execute the cipher with test inputs to verify correct functionality. After running both versions of the cipher, the output should display the same ciphertext for both the standard and unrolled implementations. Users can set the plaintext and key in the C code to the same test vectors, to further validate the correctness of the C code implementations. 
+3. Generate a visual representation(PDF diagram) of the primitive structure.
+```
+vis.generate_figure(cipher,"files/" + cipher.name + ".pdf")
+```
+
+4. Import the generated Python code and execute the cipher with test inputs to verify correctness.
 ```python
 import files.SPECK32_64 as SPECK
 import files.SPECK32_64_unrolled as SPECK_unrolled
+
+# set plaintext and key
 plaintext = [0x6574, 0x694c]
 key = [0x1918, 0x1110, 0x0908, 0x0100]
 ciphertext = [0x0, 0x0]
-SPECK.SPECK32_64(plaintext, key, ciphertext)
-print('ciphertext', str([hex(i) for i in ciphertext]))
 
+# test of the standard python implementation
+SPECK.SPECK32_64(plaintext, key, ciphertext)
+print('ciphertext', str([hex(i) for i in ciphertext])) # ciphertext ['0xa868', '0x42f2']
+
+# test of the unrolled python implementation
 SPECK_unrolled.SPECK32_64(plaintext, key, ciphertext)
-print('ciphertext', str([hex(i) for i in ciphertext]))
-# ciphertext ['0xa868', '0x42f2']
+print('ciphertext', str([hex(i) for i in ciphertext])) # ciphertext ['0xa868', '0x42f2']
 ```
+After running the standard and unrolled implementations, the output should display identical ciphertext for the same test vectors.
 
 ---
-## Test of Differential Cryptanalysis
-
-The following example demonstrates how to search for the best differential trail of r-round SPECK by using MILP- and SAT-based methods.
+## Automated Cryptanalysis against Differential Attacks
+Take Speck block cipher as an example, we demonstrate the search for the best differential trail of r-round SPECK by using MILP- and SAT-based methods.
 
 ```python
-import attacks
+import attacks.attacks as attacks 
 
 r = 3
 cipher = TEST_SPECK_PERMUTATION(r, version = 32) 
-result = attacks.diff_attacks(r, cipher, model_type="milp") 
-print("result by solving the milp model: ", result)
-result = attacks.diff_attacks(r, cipher, model_type="sat") 
-print("result by solving the sat model: ", result)
+
+# TEST 1: Search for the best differential trail of r-round SPECK by solving MILP models
+sol, obj = attacks.diff_attacks(cipher, model_type="milp")
+print(f"the optimal solution:\n{sol}\n the objective value: {obj}")
+
+# TEST 2: Search for the best differential trail of r-round SPECK by solving SAT models
+sol, obj, variable_map = attacks.diff_attacks(cipher, model_type="sat")
+print(f"the optimal solution:\n{sol}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj}")
 ```
