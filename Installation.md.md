@@ -6,7 +6,7 @@ This guide provides detailed instructions for installing the Open Cryptanalysis 
 
 Before installing OCP, ensure that you have the following dependencies installed:
 
-- **Python 3.8+** 
+- **Python 3.9+** 
 - **pip** (Python package manager, used to install Python libraries)
 - **Git** (to clone the repository)
 
@@ -29,15 +29,17 @@ OCP depends on several Python libraries for its operations. Ensure you have the 
 
 NumPy is crucial for scientific computing, providing support for large, multi-dimensional arrays and matrices.
 
-**Installation Command:**
+**Installation Command:** 
 ```bash
 pip install numpy
 ```
 
-**Test to Verify Installation:**
+**Test to Verify Installation:** After installing NumPy, open your Python interpreter and run the following Python code to test:
 
-    import numpy as np
-    print(np.array([1, 2, 3, 4]))
+```
+import numpy as np
+print(np.array([1, 2, 3, 4]))
+```
 
 For more details, see [NumPy website](https://numpy.org/).
 
@@ -47,13 +49,17 @@ PyEDA is a library dedicated to electronic design automation (EDA) built for Pyt
 
 **Installation Command:**
 ```bash
-pip install pyeda
+# use pip
+pip3 install pyeda
+
+# use conda and conda-forge
+conda install pyeda
 ```
-**Test to Verify Installation:**
+**Test to Verify Installation:** After installing pyeda, open your Python interpreter and run the following Python code to test:
 ```bash
 from pyeda.inter import *
 expr1 = expr('a & b')
-print(expr1.simplify())
+print(expr1.simplify()) # And(a, b)
 ```
 
 For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
@@ -67,7 +73,7 @@ Gurobi is a powerful solver for mathematical optimization, used to solve MILP mo
 python -m pip install gurobipy
 ```
 
-**Test to Verify Installation:**
+**Test to Verify Installation:** After installing Gurobi, open your Python interpreter and run the following Python code to test:
 ```bash
 from gurobipy import Model
 m = Model()
@@ -76,7 +82,7 @@ m.update()
 print("Variable x created.")
 ```
 
-For more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
+For Gurobi license and more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
 
 ## 4. **Python-SAT**
 
@@ -87,7 +93,7 @@ Python-SAT is a modern toolset designed for working with Boolean Satisfiability 
 pip install python-sat
 ```
 
-**Test to Verify Installation:**
+**Test to Verify Installation:** After installing Python-SAT, open your Python interpreter and run the following Python code to test:
 
 ```bash
 from pysat.solvers import CryptoMinisat
