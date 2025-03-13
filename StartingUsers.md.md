@@ -68,10 +68,10 @@ r = 3
 cipher = TEST_SPECK_PERMUTATION(r, version = 32) 
 
 # TEST 1: Search for the best differential trail of r-round SPECK by solving MILP models
-sol, obj = attacks.diff_attacks(cipher, model_type="milp")
-print(f"the optimal solution:\n{sol}\n the objective value: {obj}")
+sol_list, obj_list = attacks.diff_attacks(cipher, model_type="milp")
+print(f"the optimal solution:\n{sol[0]}\n the objective value: {obj[0]}")
 
 # TEST 2: Search for the best differential trail of r-round SPECK by solving SAT models
-sol, obj, variable_map = attacks.diff_attacks(cipher, model_type="sat")
-print(f"the optimal solution:\n{sol}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj}")
+sol_list, obj_list, variable_map = attacks.diff_attacks(cipher, model_type="sat")
+print(f"the optimal solution:\n{sol[0]}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj[0]}")
 ```
