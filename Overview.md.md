@@ -85,6 +85,5 @@ OCP supports multiple automated cryptanalysis methods, implemented in the `solvi
 ---
 ## Future Development  
 We plan to enhance OCP by:  
-
-    - Adding **more ciphers** for benchmarking.  
-    - Expanding support for **new cryptanalysis techniques**.  
+- Adding **more ciphers** for benchmarking.  
+- Expanding support for **new cryptanalysis techniques**.  
