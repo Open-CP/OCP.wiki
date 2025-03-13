@@ -23,10 +23,19 @@ This guide provides instructions for contributing to OCP.
   - Add new representation modes by specifying `represent_mode` in the corresponding primitive class to enhance flexibility.
 
 ---
-## Contribution to Cryptanalysis Techniques
-  - Adding New Cryptanalysis Techniques
+## Contribution to Cryptanalysis
+1. **Adding New Cryptanalysis Techniques(e.g., Linear Cryptanalysis)**
+  - Implement modeling methods for the new cryptanalysis technique in `operators.py`.
+  - Define the new attack method in `attacks/attacks.py`, for example, `def linear_attacks()`, following the structure of existing `diff_attacks()`. This includes:  
+    - Constructing MILP or SAT models for the attack.  
+    - Solving models using available solvers.  
+    - Obtaining and analyzing results.
 
 ---
-## Contribution to Automated Analysis Methods
-  - Adding Automated Analysis Methods
-  - Dynamic Solver Selection for Models
+## Contribution to Automated Analysis Techniques
+1. **Adding Automated Analysis Techniques**
+  - Extend `model_type` in `operators.py` to support additional techniques (e.g., CP).
+  - Integrate the new techniques into `attacks/attacks.py`, such as extending `model_type` in `diff_attack()`.
+2. **Allowing flexible solver selection**
+  - Extend support support for additional solvers and enable user-defined solver configurations in `solving/solving.py`. 
+  - Currently, Gurobi is used for MILP models, and CryptoMinisat for SAT models.
