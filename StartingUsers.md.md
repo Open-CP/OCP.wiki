@@ -14,10 +14,10 @@ import variables.variables as var
 import implementations.implementations as imp 
 import visualisations.visualisations as vis 
 
-
+r = None
 p_bitsize, k_bitsize, word_size, m = 32, 64, 16, 4
 my_plaintext, my_key, my_ciphertext = [var.Variable(word_size,ID="in"+str(i)) for i in range(2)], [var.Variable(word_size,ID="k"+str(i)) for i in range(m)], [var.Variable(word_size,ID="out"+str(i)) for i in range(2)]
-cipher = speck.Speck_block_cipher(f"SPECK{p_bitsize}_{k_bitsize}", version, my_plaintext, my_key, my_ciphertext, nbr_rounds=r)
+cipher = speck.Speck_block_cipher(f"SPECK{p_bitsize}_{k_bitsize}", (p_bitsize, k_bitsize), my_plaintext, my_key, my_ciphertext, nbr_rounds=r)
 ```
 
 2. Generate and save Python and C code to implement the primitive encryption in both standard and unrolled versions.
@@ -64,14 +64,17 @@ Take Speck block cipher as an example, we demonstrate the search for the best di
 ```python
 import attacks.attacks as attacks 
 
-r = 3
-cipher = TEST_SPECK_PERMUTATION(r, version = 32) 
+r = 5
+p_bitsize, word_size = 32, 16
+my_input, my_output = [var.Variable(word_size,ID="in"+str(i)) for i in range(2)], [var.Variable(word_size,ID="out"+str(i)) for i in range(2)]
+cipher = speck.Speck_permutation(f"SPECK{p_bitsize}_PERM", p_bitsize, my_input, my_output, nbr_rounds=r)
+    
 
 # TEST 1: Search for the best differential trail of r-round SPECK by solving MILP models
 sol_list, obj_list = attacks.diff_attacks(cipher, model_type="milp")
-print(f"the optimal solution:\n{sol[0]}\n the objective value: {obj[0]}")
+print(f"the optimal solution:\n{sol_list[0]}\n the objective value: {obj_list[0]}")
 
 # TEST 2: Search for the best differential trail of r-round SPECK by solving SAT models
 sol_list, obj_list, variable_map = attacks.diff_attacks(cipher, model_type="sat")
-print(f"the optimal solution:\n{sol[0]}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj[0]}")
+print(f"the optimal solution:\n{sol_list[0]}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj_list[0]}")
 ```
