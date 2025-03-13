@@ -108,6 +108,31 @@ print("SAT Solver result:", result)
 
 For more details, see [Python-SAT GitHub page](https://github.com/pysathq/pysat).
 
+## 5. **Matplotlib**
+
+Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python, used to generate figures in OCP.
+
+**Installation Command:**
+```bash
+# use pip
+pip install matplotlib
+
+# use conda
+conda install matplotlib
+```
+
+**Test to Verify Installation:** After installing Matplotlib, open your Python interpreter and run the following Python code to test:
+
+```bash
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3, 4], [1, 4, 9, 16])  # Plot some data on the axes.
+plt.ylabel('Example Numbers')
+plt.xlabel('Index')
+plt.title('Simple Line Plot')
+plt.show()  # Display the figure.
+```
+
 ### Notes
 
 - Ensure your Python environment is set up and activated before running these commands.
