@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Quick Start for Users
 
 This guide provides a detailed, step-by-step tutorial on using OCP to implement various functionalities, including Python and C code implementations, as well as MILP and SAT models. All these features are integrated within `OCP.py`.
 
