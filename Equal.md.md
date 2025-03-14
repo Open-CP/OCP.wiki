@@ -18,16 +18,16 @@ equal.display()
 
 To generate Python code, run
 ```python
-# Generate and print Python model code
-python_code = operator.generate_model(model_type='python', unroll=True)
-print("Python code: \n", "\n".join(python_code))    
+# Generate and print Python code
+code = operator.generate_implementation(implementation_type="python", unroll=True)
+print(f"python code: \n", "\n".join(code))    
 ```
 
 To generate C code, run
 ```python
-# Generate and print C model code
-c_code = operator.generate_model(model_type='c', unroll=True)
-print("C code: \n", "\n".join(c_code))  
+# Generate and print C code
+code = operator.generate_implementation(implementation_type="c", unroll=True)
+print(f"c code: \n", "\n".join(code))
 ```
 
 To generate and solve corresponding MILP models for differential cryptanalysis, run
@@ -48,8 +48,8 @@ for model_v in ["diff_0", "truncated_diff"]:
     model = solving.gen_milp_model(constraints=milp_constraints, obj_fun=obj_fun, filename=filename) 
     
     # Solve MILP model for the optimal solution
-    sol_list, obj_list = solving.solve_milp(filename, solving_goal="optimize")  
-    print(f"Optimal solutions:\n{sol_list}\nObjective function:\n{obj_list}\nnumber of solutions: {len(sol_list)}")
+    sol, obj = solving.solve_milp(filename, solving_goal="optimize")  
+    print(f"Optimal solutions:\n{sol}\nObjective function:\n{obj}")
     
     # Solve MILP model for all solutions
     sol_list, obj_list = solving.solve_milp(filename, solving_goal="all_solutions")
@@ -66,7 +66,6 @@ for model_v in ["diff_0", "truncated_diff"]:
 
     # Generate sat constraints
     sat_constraints = operator.generate_model(model_type='sat', unroll=True)
-    print(f"SAT constraints with model_version={model_v}: \n", "\n".join(sat_constraints))
             
     # Define objective function if weight exists
     obj_var = operator.weight if hasattr(operator, "weight") else []
@@ -76,12 +75,10 @@ for model_v in ["diff_0", "truncated_diff"]:
     print("variable_map in sat:\n", variable_map)
             
     # Solve SAT model for the optimal solution
-    sol_list = solving.solve_sat(filename, solving_goal="optimize")  
-    print(f"Optimal solutions:\n{sol_list}")
+    sol = solving.solve_sat(filename, variable_map, solving_goal="optimize")  
+    print(f"Optimal solutions:\n{sol}")
             
     # Solve SAT model for all solutions
-    sol_list = solving.solve_sat(filename, solving_goal="all_solutions")
+    sol_list = solving.solve_sat(filename, variable_map, solving_goal="all_solutions")
     print(f"All solutions:\n{sol_list}")
 ```
-
-Implementations and tests for `Equal` operator can be found in the `TEST_Equal_MILP_SAT()` function within `TEST/test_operators.py`. 
