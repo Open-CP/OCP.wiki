@@ -64,32 +64,15 @@ print(nested_input_id)  # Output depends on nested structure and ID compression
 
 The `UnaryOperator` is a specialized subclass of the `Operator` class designed for operations that involve exactly one input and one output. This operator ensures that exactly one input and one output are provided, and typically checks that the bitsizes of input and output variables match, unless specifically designed to handle different sizes.
 
-## Constructor
-- Initializes the operator with one input and one output variable, ensuring they meet the requirements for unary operations.
-
-## Parameters
+## Attributes
 - **`input_vars`**: List of input variables. Must contain exactly one element.
 - **`output_vars`**: List of output variables. Must also contain exactly one element.
 - **`ID`** (optional): A unique identifier for the operator.
 
-## Raises
-- **`Exception`**: If the number of input or output variables is not exactly one, it raises an exception indicating the mismatch.
-
-## Example Usage
+## Example
 ```python
 # Example setup: Creating an instance of UnaryOperator with properly matched input and output
-try:
-    unary_op = UnaryOperator(input_vars=[Variable(bitsize=8, ID="input1")], 
+unary_op = UnaryOperator(input_vars=[Variable(bitsize=8, ID="input1")], 
                              output_vars=[Variable(bitsize=8, ID="output1")], 
                              ID="unary1")
-    print("UnaryOperator initialized successfully.")
-except Exception as e:
-    print(e)
-
-# Example with a mismatch in the number of inputs or outputs
-try:
-    unary_op_error = UnaryOperator(input_vars=[],  # No input variables provided
-                                   output_vars=[Variable(bitsize=8, ID="output1")], 
-                                   ID="unary_error")
-except Exception as e:
-    print(e)  # Output: "UnaryOperator: your input does not contain exactly 1 element"
+```
