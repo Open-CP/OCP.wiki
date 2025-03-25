@@ -64,13 +64,15 @@ print(expr1.simplify()) # And(a, b)
 
 For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
 
-## 3. **Gurobi**
+## 3. **MILP Solvers** used to solve MILP models in our tool
 
-Gurobi is a powerful solver for mathematical optimization, used to solve MILP models in our tool.
+(1) **Gurobi**
 
 **Installation Command:**
 ```bash
-python -m pip install gurobipy
+# use conda for python only
+conda install -c gurobi gurobi
+grbgetkey xxx (your license)
 ```
 
 **Test to Verify Installation:** After installing Gurobi, open your Python interpreter and run the following Python code to test:
