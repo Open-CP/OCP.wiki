@@ -6,7 +6,7 @@ This guide provides detailed instructions for installing the Open Cryptanalysis 
 
 Before installing OCP, ensure that you have the following dependencies installed:
 
-- **Python 3.9+** 
+- **Python 3.8** 
 - **pip** (Python package manager, used to install Python libraries)
 - **Git** (to clone the repository)
 
@@ -52,8 +52,8 @@ PyEDA is a library dedicated to electronic design automation (EDA) built for Pyt
 # use pip
 pip3 install pyeda
 
-# use conda and conda-forge
-conda install pyeda
+# use conda
+conda install -c conda-forge pyeda
 ```
 **Test to Verify Installation:** After installing pyeda, open your Python interpreter and run the following Python code to test:
 ```bash
