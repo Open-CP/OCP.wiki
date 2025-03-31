@@ -64,9 +64,9 @@ print(expr1.simplify()) # And(a, b)
 
 For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
 
-## 3. **MILP Solvers** used to solve MILP models in our tool
+## 3. **MILP Solvers** for solving MILP models
 
-(1) **Gurobi**
+### **(1) Gurobi**
 
 **Installation Command:**
 ```bash
@@ -86,23 +86,51 @@ print("Variable x created.")
 
 For Gurobi license and more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
 
-## 4. **Python-SAT**
+### **(2) SCIP**
 
-Python-SAT is a modern toolset designed for working with Boolean Satisfiability (SAT). Within our tool, the CryptoMiniSat solver is specifically used to solve SAT models.
+**Installation Commands:**
+```bash
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+conda install gcg papilo scip soplex zimpl # install scip
+# Python Interface Installation:**
+pip install pyscipopt
+```
+
+**Test to Verify Installation:**
+After installing SCIP, open your Python interpreter and run the following Python code to test:
+```bash
+from pyscipopt import Model
+model = Model()
+x = model.addVar("x")
+model.setObjective(x, "maximize")
+model.optimize()
+print("Model status:", model.getStatus())
+```
+
+For more details, see [SCIP installation page](https://scipopt.org/).
+
+## 4. **SAT Solvers** for solving SAT models
+
+### **(1) Python-SAT**
+
+Python-SAT provides a unified interface to a number of state-of-art Boolean Satisfiability (SAT) solvers, including Cadical103, Cadical153, Cadical195, CryptoMinisat, Gluecard3, Gluecard4, Glucose3, Glucose4, Lingeling, MapleChrono, MapleCM, Maplesat, Mergesat3, Minicard, Minisat22, and MinisatGH.
 
 **Installation Command:**
 ```bash
 pip install python-sat
+# install pycryptosat for using CryptoMiniSat solver
+pip install pycryptosat==5.11.21
 ```
 
 **Test to Verify Installation:** After installing Python-SAT, open your Python interpreter and run the following Python code to test:
 
 ```bash
-from pysat.solvers import CryptoMinisat
+from pysat.solvers import Solver
 from pysat.formula import CNF
 cnf = CNF()
 cnf.append([1, -2])
-solver = CryptoMinisat()
+solver = Solver()
 solver.append_formula(cnf.clauses)
 result = solver.solve()
 print("SAT Solver result:", result)
