@@ -27,11 +27,14 @@ OCP depends on several Python libraries for its operations. Ensure you have the 
 
 ### 1. **NumPy**
 
-NumPy is crucial for scientific computing, providing support for large, multi-dimensional arrays and matrices.
+NumPy is crucial for scientific computing, providing support for large, multi-dimensional arrays and matrices. 
 
 **Installation Command:** 
 ```bash
-pip install numpy
+# Test version: numpy=1.21.0
+pip install numpy # install numpy using pip
+
+conda install -c conda-forge numpy # install numpy using conda
 ```
 
 **Test to Verify Installation:** After installing NumPy, open your Python interpreter and run the following Python code to test:
@@ -45,15 +48,14 @@ For more details, see [NumPy website](https://numpy.org/).
 
 ### 2. **PyEDA**
 
-PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used to model S-box with `espresso_tts` in our tool.
+PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used to model S-box with `espresso_tts` in our tool. 
 
 **Installation Command:**
 ```bash
-# use pip
-pip3 install pyeda
+# Test version: pyeda=0.20.8
+pip3 install pyeda # install pyeda using pip
 
-# use conda
-conda install -c conda-forge pyeda
+conda install -c conda-forge pyeda # install pyeda using conda
 ```
 **Test to Verify Installation:** After installing pyeda, open your Python interpreter and run the following Python code to test:
 ```bash
@@ -70,9 +72,9 @@ For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
 
 **Installation Command:**
 ```bash
-# use conda for python only
-conda install -c gurobi gurobi
-grbgetkey xxx (your license)
+# Test version: gurobi=11.0.3
+conda install -c gurobi gurobi # install gurobi using conda for python only
+grbgetkey xxx (your license) # activate Gurobi license
 ```
 
 **Test to Verify Installation:** After installing Gurobi, open your Python interpreter and run the following Python code to test:
@@ -90,11 +92,8 @@ For Gurobi license and more details, see [Gurobi installation page](https://www.
 
 **Installation Commands:**
 ```bash
-conda config --add channels conda-forge
-conda config --set channel_priority strict
-conda install gcg papilo scip soplex zimpl # install scip
-# Python Interface Installation:**
-pip install pyscipopt
+# Test version: scip=8.0.3, pyscipopt=4.3.0
+conda install -c conda-forge scip=8.0.3 pyscipopt # install scip and Python interface using conda
 ```
 
 **Test to Verify Installation:**
@@ -110,6 +109,35 @@ print("Model status:", model.getStatus())
 
 For more details, see [SCIP installation page](https://scipopt.org/).
 
+
+### **(3) Or-tools**
+
+OR-Tools is an open-source optimization toolkit developed by Google.
+
+**Installation Commands:**
+```bash
+# Test vector: 9.12.4544
+pip install ortools # install ortools using pip
+```
+
+**Test to Verify Installation:**
+After installing OR-Tools, open your Python interpreter and run the following Python code to test:
+```bash
+from ortools.linear_solver import pywraplp
+solver = pywraplp.Solver.CreateSolver("SCIP")
+x = solver.NumVar(0, 10, "x")
+y = solver.NumVar(0, 10, "y")
+solver.Add(x + y <= 12)
+solver.Maximize(3 * x + 4 * y)
+status = solver.Solve()
+print("Model status:", status)
+print("x =", x.solution_value())
+print("y =", y.solution_value())
+```
+
+For more details, see [OR-Tools installation page](https://github.com/google/or-tools).
+
+
 ## 4. **SAT Solvers** for solving SAT models
 
 ### **(1) Python-SAT**
@@ -118,9 +146,9 @@ Python-SAT provides a unified interface to a number of state-of-art Boolean Sati
 
 **Installation Command:**
 ```bash
-pip install python-sat
-# install pycryptosat for using CryptoMiniSat solver
-pip install pycryptosat==5.11.21
+# Test version:  python-sat=1.8.dev16, pycryptosat==5.11.21
+pip install python-sat # install python-sat using pip
+pip install pycryptosat==5.11.21 # install pycryptosat for using CryptoMiniSat solver
 ```
 
 **Test to Verify Installation:** After installing Python-SAT, open your Python interpreter and run the following Python code to test:
@@ -144,11 +172,10 @@ Matplotlib is a comprehensive library for creating static, animated, and interac
 
 **Installation Command:**
 ```bash
-# use pip
-pip install matplotlib
+# Test version: 3.7.1
+pip install matplotlib # install matplotlib using pip
 
-# use conda
-conda install matplotlib
+conda install -c conda-forge matplotlib # install matplotlib using conda
 ```
 
 **Test to Verify Installation:** After installing Matplotlib, open your Python interpreter and run the following Python code to test:
