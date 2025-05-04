@@ -44,7 +44,7 @@
 - [skinny](./skinny.md)  
 - [rocca](./rocca.md)  
 - [siphash](./siphash.md)  
-- [chacha](./chacha.md)  
+- [chacha](./chacha.md)
 
 ## **implementations**  
 - [implementations](./implementations.md)  
@@ -53,7 +53,7 @@
 - [visualisations](./visualisations.md)  
 
 ## **attacks**  
-- [attacks](./attacks.md)  
+- [differential cryptanalysis](./differential_cryptanalysis.md)  
 
 ## **solving**  
 - [solving](./solving.md)  
