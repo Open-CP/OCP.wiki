@@ -16,19 +16,21 @@
   - [UnaryOperator](./UnaryOperator.md)
   - [BinaryOperator](./BinaryOperator.md)
   - [CustomOP](./CustomOP.md) 
-- [Equal](./Equal.md)  
+  - [Equal](./Equal.md)  
+  - [Rot](./Rot.md) 
+  - [Shift](./Shift.md)  
+  - [ConstantAdd](./ConstantAdd.md) 
 - [Sbox](./Sbox.md)  
-- [Rot](./Rot.md) 
-- [Shift](./Shift.md) 
-- [ConstantAdd](./ConstantAdd.md) 
-- [bitwiseNOT](./bitwiseNOT.md) 
-- [ModAdd](./ModAdd.md) 
-- [ModMul](./ModMul.md) 
-- [bitwiseAND](./bitwiseAND.md) 
-- [bitwiseOR](./bitwiseOR.md) 
-- [BitwiseXOR](./BitwiseXOR.md)  
-- [N_XOR](./N_XOR.md) 
-- [Matrix](./Matrix.md) 
+- [boolean_operator](./boolean_operator.md)  
+  - [N_XOR](./N_XOR.md) 
+  - [AND](./bitwiseAND.md) 
+  - [OR](./bitwiseOR.md) 
+  - [XOR](./BitwiseXOR.md)
+  - [NOT](./bitwiseNOT.md)  
+- [modular_operator](./modular_operator.md) 
+  - [ModAdd](./ModAdd.md)
+  - [ModMul](./ModMul.md) 
+- [matrix](./Matrix.md) 
 - [AESround](./AESround.md)
   
 ## **primitives**  
@@ -53,6 +55,7 @@
 - [visualisations](./visualisations.md)  
 
 ## **attacks**  
+- [attacks](./attacks.md)
 - [differential cryptanalysis](./differential_cryptanalysis.md)  
 
 ## **solving**  
@@ -60,6 +63,8 @@
 
 ## **tools**  
 - [minimize_logic](./minimize_logic.md)  
+- [polyhedron](./polyhedron.md)
+- [inequality](./inequality.md)
 
 ## **FAQs**
 - [Frequently Asked Questions](./FAQs.md)  
