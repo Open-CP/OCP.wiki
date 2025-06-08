@@ -1,0 +1,50 @@
+# `attacks` Module
+
+## Overview
+
+The `attacks` module provides a unified framework for modeling and solving MILP/SAT-based cryptanalysis attacks on block ciphers. It supports flexible model configuration, automated constraint/objective function generation, and integration of advanced strategies such as Matsui’s branch-and-bound method.
+
+---
+
+## Key components
+This module consists of four main functional components:
+
+* **Model Behavior Configuration**
+   - Provides flexible specification and automatic filling of cipher states, rounds, layers, and positions.
+   - Enables configuration of model versions to customize and control the modeling process.
+* **Model Constraint and Objective Function Generation**
+   - Automates the generation of constraints and objective functions for each states, round, layer, or operation in the cipher.
+   - Supports parameterized.
+* **Modeling and Solving for Attacks** 
+   - Offers unified interfaces for building and solving MILP/SAT models for attacks.
+   - Supports parameterized.
+* **Additional Constraints and Advanced Strategies** 
+   - Supports injection of user-defined constraints and standard predefined constraints (e.g., input non-zero).
+   - Implements advanced cryptanalysis techniques such as Matsui’s branch-and-bound strategy to enhance search efficiency.
+"""
+
+---
+
+## Main Interfaces
+
+### `modeling_solving_optimal_solution(cipher, model_type, filename, add_constraints=None, model_args=None, solving_args=None)`
+
+```text
+modeling_solving_optimal_solution
+│
+├── gen_attacks_model
+│   ├── gen_round_model_constraint
+│   ├── [if Matsui MILP] gen_matsui_constraints_milp
+│   │       └── gen_predefined_constraints
+│   ├── [if Matsui SAT] gen_matsui_constraints_sat
+│   │       ├── gen_round_obj_fun
+│   │       ├── gen_sequential_encoding_sat
+│   │       └── gen_matsui_partial_cardinality_sat
+│   ├── [if objective_function] gen_round_obj_fun
+│   │       ├── [if SAT and obj_sat] gen_sequential_encoding_sat
+│   └── solving.gen_milp_model / solving.gen_sat_model
+│
+├── solving.solve_milp / solving.solve_sat
+├── solving.formulate_solutions
+└── vis.print_trails
+```
