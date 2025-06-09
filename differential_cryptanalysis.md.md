@@ -38,15 +38,15 @@ This module provides an automated MILP/SAT modeling framework for performing dif
 
 * **add_constraints (list of string)** User-specified additional constraints to be added to the model.
 
-* **model_args (dict)**: Optional advanced args for modeling:
+* **model_args (dict)**: Optional advanced arguments for modeling:
   * 'model_version' (str): Custom model version identifier. If not provided or set to 'DEFAULT', uses the default version based on goal.
   * 'input_non_zero' (str): If not provided or set to 'DEFAULT', automatically add input non-zero constraints as required by the goal. 
   * 'obj_sat' (int): Starting objective value for SAT model. Defaults to 0 if not provided.
   * 'matsui_constraint' (dict): Arguments for Matsui branch-and-bound constraints (e.g., {"Round": 1, "best_obj": [...]}.)
   * (Any other model-specific options for building models.)
  
-* **solving_args (dict)**: Optional advanced args for solving:
-  * solver (str): The solver for solving the model (e.g., "gurobi", "scip").
+* **solving_args (dict)**: Optional advanced arguments for solving:
+  * 'solver' (str): The solver for solving the model (e.g., "gurobi", "scip").
   * 'show_mode' (int): Level or mode for solution/result visualization. 
   *  (Any other solver-specific options for solving models.)
       
@@ -95,7 +95,7 @@ sol, obj = diff_attacks(cipher, "milp", goal="calculate_min_diff_active_sbox") #
 
 sol, obj = diff_attacks(cipher, "sat", goal="calculate_min_diff_active_sbox") # Calculate the minimum number of active S-boxes by using sat
 
-sol, obj = diff_attacks(cipher, "milp", model_args={"matsui_constraint": {"Round": r, "best_obj": [2], "matsui_milp_cons_type": "all"}}) # # Search for the best differential trail by using milp, incorporating with matsui's branch-and-bound strategy
+sol, obj = diff_attacks(cipher, "milp", model_args={"matsui_constraint": {"Round": r, "best_obj": [2], "matsui_milp_cons_type": "all"}}) # Search for the best differential trail by using milp, incorporating with matsui's branch-and-bound strategy
 
 sol, obj = diff_attacks(cipher, "sat", model_args={"obj_sat": 2, "matsui_constraint": {"Round": r, "best_obj": [2], "GroupConstraintChoice": 1, "GroupNumForChoice":1}}) # Search for the best differential trail by using sat, incorporating with matsui's branch-and-bound strategy
 
