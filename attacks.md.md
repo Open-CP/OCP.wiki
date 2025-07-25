@@ -57,3 +57,16 @@ There are four main functions for SAT-based modeling and solving:
 2. `modeling_solving_optimal_start_from_sat`: General interface that incrementally solves SAT from a specified starting objective value to find the optimal solution within a defined maximum limit.
 3. `modeling_solving_at_most_sat`: Solves the SAT model with an upper bound on the objective function (i.e., obj ≤ max_val).
 4. `modeling_solving_exactly_sat`: Solves the SAT model with an exact constraint on the objective function (i.e., obj = exact_val).
+
+### Configuration Parameters for SAT Modeling
+In `config_model`, the following parameters can be used to control the behavior and encoding of SAT modeling:
+
+Key | Type | Default | Description
+-- | -- | -- | --
+optimal_search_strategy_sat | str | "AT_MOST" | Strategy for optimization. Supports "AT_MOST" to find solutions with obj ≤ v, and "EXACTLY" to enforce obj = v.
+max_obj_sat | int | 100 | Maximum objective value to try when incrementally searching for an optimal solution.
+decimal_encoding_sat | str | "INTEGER_DECIMAL" | Encoding strategy for decimal-weighted objective functions. Options: "INTEGER_DECIMAL", "BOOLEAN".
+atmost_encoding_sat | str/int | "SEQUENTIAL" | Encoding scheme for "at most" constraints. Options: "SEQUENTIAL", 0,1,2,3,4,5,6,7,8,9.
+exact_encoding_sat | int | 1 | Encoding scheme for "exactly" constraints. Options: 0,1,2,3,4,5,6,7,8,9.
+atleast_encoding_sat | str/int | "SEQUENTIAL" | Encoding scheme for "at least" constraints. Options: "SEQUENTIAL", 0,1,2,3,4,5,6,7,8,9.
+matsui_constraint | dict | None | Optional dictionary specifying extra Matsui's cutoff constraints, such as best objective, round index, and group selection parameters.
