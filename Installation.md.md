@@ -2,7 +2,7 @@
 
 This guide provides detailed instructions for installing the Open Cryptanalysis Platform (OCP), ensuring that you can get up and running with all necessary dependencies and libraries.
 
-**Note:** Only Python library NumPy is mandatory, the other libraries (such as solvers) are optional and can be installed only when needed for specific tasks. 
+**Note:** Only the Python library NumPy is mandatory, the other libraries (such as SAT/MILP solvers) are optional and can be installed only when needed for specific tasks. 
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ cd OCP
 
 ## Step 2: Install NumPy Python Library
 
-The NumPy Python library is crucial for scientific computing, providing support for large, multi-dimensional arrays and matrices. It is probably already pre-installed in your Python environment, but if needed you can run the commands below to install it.
+The NumPy Python library is crucial for scientific computing, providing support for large, multidimensional arrays and matrices. It is probably already pre-installed in your Python environment, but if needed, you can run the commands below to install it.
 
 **Installation Command:** 
 ```bash
@@ -48,7 +48,7 @@ For more details, see [NumPy website](https://numpy.org/).
 
 ### 1. **PyEDA** [OPTIONAL]
 
-PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used in OCP to model Boolean functions and S-boxes for automated cryptanalysis through logic minimization espresso. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP and SAT constraint files for several commonly used S-boxes using PyEDA. If you only plan to use these existing S-box constraints, PyEDA does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, PyEDA is required.
+PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used in OCP to model Boolean functions and S-boxes for automated cryptanalysis through logic minimization espresso. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP and SAT constraint files for several commonly used S-boxes using PyEDA. If you plan to use only the existing S-box constraints, PyEDA does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, PyEDA is required.
 
 
 **Installation Command:**
@@ -69,7 +69,7 @@ For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
 
 ### 2. **pycddlib** [OPTIONAL]
 
-pycddlib is a Python interface to the **CDD** library for polyhedral computations. In OCP, it is used to convert Boolean truth tables into convex hull representations and generate the constrains of MILP. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP  constraint files for several commonly used S-boxes using pycddlib. If you only plan to use these existing S-box constraints, pycddlib does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, pycddlib is required. Note that both approaches of PyEDA and pycddlib can be used to model S-boxes, and users can choose either one.
+pycddlib is a Python interface to the **CDD** library for polyhedral computations. In OCP, it is used to convert Boolean truth tables into convex hull representations and generate the constraints of MILP. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP  constraint files for several commonly used S-boxes using pycddlib. If you only plan to use these existing S-box constraints, pycddlib does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, pycddlib is required. Note that both approaches of PyEDA and pycddlib can be used to model S-boxes, and users can choose either one.
 
 
 **Installation Command:**
