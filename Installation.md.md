@@ -2,6 +2,12 @@
 
 This guide provides detailed instructions for installing the Open Cryptanalysis Platform (OCP), ensuring that you can get up and running with all necessary dependencies and libraries.
 
+**Note:**  
+> Not all components listed below are required to run OCP.  
+> Core libraries such as NumPy are mandatory.  
+> Some libraries, such as solvers, are optional and can be installed only when needed for specific tasks.  
+
+
 ## Prerequisites
 
 Before installing OCP, ensure that you have the following dependencies installed:
@@ -31,7 +37,7 @@ NumPy is crucial for scientific computing, providing support for large, multi-di
 
 **Installation Command:** 
 ```bash
-# Test version: numpy=1.21.0
+# Recommended version: numpy=1.21.0
 pip install numpy # install numpy using pip
 
 conda install -c conda-forge numpy # install numpy using conda
@@ -46,13 +52,14 @@ print(np.array([1, 2, 3, 4]))
 
 For more details, see [NumPy website](https://numpy.org/).
 
-### 2. **PyEDA**
+### 2. **PyEDA [OPTIONAL]**
 
-PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used to model S-box with `espresso_tts` in our tool. 
+PyEDA is a library dedicated to electronic design automation (EDA) built for Python. It is used in OCP to model Boolean functions and S-boxes for automated cryptanalysis through logic minimization espresso. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP and SAT constraint files for several commonly used S-boxes using PyEDA. If you only plan to use these existing S-box constraints, PyEDA does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, PyEDA is required.
+
 
 **Installation Command:**
 ```bash
-# Test version: pyeda=0.20.8
+# Recommended version: pyeda=0.20.8
 pip3 install pyeda # install pyeda using pip
 
 conda install -c conda-forge pyeda # install pyeda using conda
@@ -66,13 +73,28 @@ print(expr1.simplify()) # And(a, b)
 
 For more details, see [PyEDA documentation](https://pyeda.readthedocs.io/).
 
-## 3. **MILP Solvers** for solving MILP models
+### 3. **pycddlib [OPTIONAL]**
 
-### **(1) Gurobi**
+pycddlib is a Python interface to the **CDD** library for polyhedral computations. In OCP, it is used to convert Boolean truth tables into convex hull representations and generate the constrains of MILP. In OCP, the folder files/sbox_modeling/ already contains pre-generated MILP  constraint files for several commonly used S-boxes using pycddlib. If you only plan to use these existing S-box constraints, pycddlib does not need to be installed. However, if you intend to generate new constraints for other S-boxes or Boolean functions, pycddlib is required. Note that both approaches of PyEDA and pycddlib can be used to model S-boxes, and users can choose either one.
+
 
 **Installation Command:**
 ```bash
-# Test version: gurobi=11.0.3
+# Recommended version: pycddlib=2.1.8.post1
+pip install pycddlib # install pycddlib using pip
+```
+
+For more details, see [pycddlib documentation](https://pypi.org/project/pycddlib/).
+
+## 4. **MILP Solvers** for solving MILP models [OPTIONAL]
+
+In OCP, three optional MILP solvers are supported: Gurobi, SCIP and OR-Tools. Users can choose any one of them when solving MILP-based models.
+
+### **(1) Gurobi**[OPTIONAL]
+
+**Installation Command:**
+```bash
+# Recommended version: gurobi=11.0.3
 conda install -c gurobi gurobi # install gurobi using conda for python only
 grbgetkey xxx (your license) # activate Gurobi license
 ```
@@ -88,11 +110,11 @@ print("Variable x created.")
 
 For Gurobi license and more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
 
-### **(2) SCIP**
+### **(2) SCIP**[OPTIONAL]
 
 **Installation Commands:**
 ```bash
-# Test version: scip=8.0.3, pyscipopt=4.3.0
+# Recommended version: scip=8.0.3, pyscipopt=4.3.0
 conda install -c conda-forge scip=8.0.3 pyscipopt # install scip and Python interface using conda
 ```
 
@@ -110,13 +132,13 @@ print("Model status:", model.getStatus())
 For more details, see [SCIP installation page](https://scipopt.org/).
 
 
-### **(3) Or-tools**
+### **(3) OR-Tools**[OPTIONAL]
 
 OR-Tools is an open-source optimization toolkit developed by Google.
 
 **Installation Commands:**
 ```bash
-# Test vector: 9.12.4544
+# Recommended vector: 9.12.4544
 pip install ortools # install ortools using pip
 ```
 
@@ -135,18 +157,20 @@ print("x =", x.solution_value())
 print("y =", y.solution_value())
 ```
 
-For more details, see [OR-Tools installation page](https://github.com/google/or-tools).
+For more details, see [OR-Tools installation page](https://github.com/google/or-tools). Note that OR-Tools can be also used to solve SAT models.
 
 
-## 4. **SAT Solvers** for solving SAT models
+## 5. **SAT Solvers** for solving SAT models [OPTIONAL]
 
-### **(1) Python-SAT**
+In OCP, two optional MILP solvers are supported: Python-SAT and OR-Tools. Users can choose any one of them when solving MILP-based models.
+
+### **(1) Python-SAT**[OPTIONAL]
 
 Python-SAT provides a unified interface to a number of state-of-art Boolean Satisfiability (SAT) solvers, including Cadical103, Cadical153, Cadical195, CryptoMinisat, Gluecard3, Gluecard4, Glucose3, Glucose4, Lingeling, MapleChrono, MapleCM, Maplesat, Mergesat3, Minicard, Minisat22, and MinisatGH.
 
 **Installation Command:**
 ```bash
-# Test version:  python-sat=1.8.dev16, pycryptosat==5.11.21
+# Recommended version:  python-sat=1.8.dev16, pycryptosat==5.11.21
 pip install python-sat # install python-sat using pip
 pip install pycryptosat==5.11.21 # install pycryptosat for using CryptoMiniSat solver
 ```
@@ -166,13 +190,13 @@ print("SAT Solver result:", result)
 
 For more details, see [Python-SAT GitHub page](https://github.com/pysathq/pysat).
 
-## 5. **Matplotlib**
+## 6. **Matplotlib**
 
 Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python, used to generate figures in OCP.
 
 **Installation Command:**
 ```bash
-# Test version: 3.7.1
+# Recommended version: 3.7.1
 pip install matplotlib # install matplotlib using pip
 
 conda install -c conda-forge matplotlib # install matplotlib using conda
