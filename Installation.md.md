@@ -4,7 +4,7 @@ This guide provides detailed instructions for installing the Open Cryptanalysis 
 
 **Note:**  
 > Not all components listed below are required to run OCP.  
-> Core libraries such as NumPy are mandatory.  
+> Only core libraries such as NumPy are mandatory.  
 > Some libraries, such as solvers, are optional and can be installed only when needed for specific tasks.  
 
 
@@ -90,7 +90,7 @@ For more details, see [pycddlib documentation](https://pypi.org/project/pycddlib
 
 In OCP, three optional MILP solvers are supported: Gurobi, SCIP and OR-Tools. Users can choose any one of them when solving MILP-based models.
 
-### **(1) Gurobi**[OPTIONAL]
+### **(1) Gurobi** [OPTIONAL]
 
 **Installation Command:**
 ```bash
@@ -110,7 +110,7 @@ print("Variable x created.")
 
 For Gurobi license and more details, see [Gurobi installation page](https://www.gurobi.com/documentation/).
 
-### **(2) SCIP**[OPTIONAL]
+### **(2) SCIP** [OPTIONAL]
 
 **Installation Commands:**
 ```bash
@@ -132,7 +132,7 @@ print("Model status:", model.getStatus())
 For more details, see [SCIP installation page](https://scipopt.org/).
 
 
-### **(3) OR-Tools**[OPTIONAL]
+### **(3) OR-Tools** [OPTIONAL]
 
 OR-Tools is an open-source optimization toolkit developed by Google.
 
@@ -164,7 +164,7 @@ For more details, see [OR-Tools installation page](https://github.com/google/or-
 
 In OCP, two optional MILP solvers are supported: Python-SAT and OR-Tools. Users can choose any one of them when solving MILP-based models.
 
-### **(1) Python-SAT**[OPTIONAL]
+### **(1) Python-SAT** [OPTIONAL]
 
 Python-SAT provides a unified interface to a number of state-of-art Boolean Satisfiability (SAT) solvers, including Cadical103, Cadical153, Cadical195, CryptoMinisat, Gluecard3, Gluecard4, Glucose3, Glucose4, Lingeling, MapleChrono, MapleCM, Maplesat, Mergesat3, Minicard, Minisat22, and MinisatGH.
 
@@ -190,7 +190,7 @@ print("SAT Solver result:", result)
 
 For more details, see [Python-SAT GitHub page](https://github.com/pysathq/pysat).
 
-## 6. **Matplotlib**
+## 6. **Matplotlib** [OPTIONAL]  
 
 Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python, used to generate figures in OCP.
 
