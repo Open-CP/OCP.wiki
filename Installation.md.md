@@ -53,7 +53,7 @@ PyEDA is a library dedicated to electronic design automation (EDA) built for Pyt
 
 **Installation Command:**
 ```bash
-# Recommended version: pyeda=0.20.8
+# Recommended version: pyeda=0.28.0
 pip3 install pyeda # install pyeda using pip
 
 conda install -c conda-forge pyeda # install pyeda using conda
