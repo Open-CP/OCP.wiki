@@ -3,16 +3,13 @@
 # **Open Cryptanalysis Platform -- OCP**
 
 ## **Getting Started**
-- [Installation](./Installation.md)  
-- [Overview](./Overview.md) 
+- [Installation](./Installation.md)
 - [Starting for users](./StartingUsers.md)  
 - [Starting for contributors](./StartingContributors.md)  
 
 ## **variables**
-- [variables](./variables.md)  
 
 ## **operators**
-- [operators](./operators.md)
   
 ## **primitives**
 
@@ -20,9 +17,7 @@
 
 ## **visualisations**
 
-## **attacks**  
-- [attacks](./attacks.md)
-- [differential cryptanalysis](./differential_cryptanalysis.md)  
+## **attacks**
 
 ## **solving**
 
