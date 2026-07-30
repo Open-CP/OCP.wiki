@@ -1,80 +1,321 @@
 # Quick Start for Users
 
-This guide provides a detailed, step-by-step tutorial on using OCP to implement various functionalities, including Python and C code implementations, as well as MILP and SAT models. All these features are integrated within `OCP.py`.
+Your first examples with OCP. From a cipher representation of the SPECK permutation, OCP generates an executable implementation, a structural figure, and MILP/SAT models for differential and linear cryptanalysis. All these features are integrated within `OCP.py`.
+
+> **Note:** Install OCP first. See the `installation' for the dependency list and install commands.
 
 ---
-## Implementation of Primitives
-Take Speck block cipher as an example, we demonstrate the implementation of cryptographic primitives within OCP. This includes variable initialization, cipher instantiation, Python and C code generation, and a visual figure of the primitive.
 
-1. Import the necessary modules and instantiate the speck block cipher.
+## Generate code and figures
+
+### Example 1: generate an implementation
+
+OCP compiles the representation into Python and C code, rolled and unrolled, and validates each against the test vectors.
+
 ```python
-import os
 import primitives.speck as speck
-import variables.variables as var
-import implementations.implementations as imp 
-import visualisations.visualisations as vis 
+import implementations.implementations as imp
 
-r = None
-p_bitsize, k_bitsize, word_size, m = 32, 64, 16, 4
-my_plaintext, my_key, my_ciphertext = [var.Variable(word_size,ID="in"+str(i)) for i in range(2)], [var.Variable(word_size,ID="k"+str(i)) for i in range(m)], [var.Variable(word_size,ID="out"+str(i)) for i in range(2)]
-cipher = speck.Speck_block_cipher(f"SPECK{p_bitsize}_{k_bitsize}", (p_bitsize, k_bitsize), my_plaintext, my_key, my_ciphertext, nbr_rounds=r)
+cipher = speck.SPECK_PERMUTATION(version=32)   # full rounds (r=22)
+tv = cipher.test_vectors[0]                     # an (input, output) test vector
+
+# Python, rolled
+imp.generate_implementation(cipher, f"files/{cipher.name}.py", "python")
+imp.test_implementation_python(cipher, cipher.name, tv[0], tv[1])
+
+# Python, unrolled
+imp.generate_implementation(cipher, f"files/{cipher.name}_unrolled.py", "python", True)
+imp.test_implementation_python(cipher, f"{cipher.name}_unrolled", tv[0], tv[1])
+
+# C, rolled
+imp.generate_implementation(cipher, f"files/{cipher.name}.c", "c")
+imp.test_implementation_c(cipher, cipher.name, tv[0], tv[1])
+
+# C, unrolled
+imp.generate_implementation(cipher, f"files/{cipher.name}_unrolled.c", "c", True)
+imp.test_implementation_c(cipher, f"{cipher.name}_unrolled", tv[0], tv[1])
 ```
 
-2. Generate and save Python and C code to implement the primitive encryption in both standard and unrolled versions.
+Each generated file is written to `files/`, run, and checked against the expected output:
+
+<details>
+<summary>Expected output</summary>
+
+```text
+****************TEST PYTHON IMPLEMENTATION of SPECK32_PERM****************
+Test input =  ['0x6574', '0x694c']
+Test output =  ['0x689d', '0x44b7']
+Test result =  ['0x689d', '0x44b7']
+Test passed.
+
+****************TEST PYTHON IMPLEMENTATION of SPECK32_PERM_unrolled****************
+Test input =  ['0x6574', '0x694c']
+Test output =  ['0x689d', '0x44b7']
+Test result =  ['0x689d', '0x44b7']
+Test passed.
+
+****************TEST C IMPLEMENTATION of SPECK32_PERM****************
+Test input =  ['0x6574', '0x694c']
+Test output =  ['0x689d', '0x44b7']
+Test result =  ['0x689d', '0x44b7']
+Test passed.
+
+****************TEST C IMPLEMENTATION of SPECK32_PERM_unrolled****************
+Test input =  ['0x6574', '0x694c']
+Test output =  ['0x689d', '0x44b7']
+Test result =  ['0x689d', '0x44b7']
+Test passed.
+```
+
+</details>
+
+> **Note:** Validating the C code requires a C compiler. OCP can also generate Verilog implementations.
+
+### Example 2: generate a figure
+
+OCP renders the cipher structure as a figure.
+
 ```python
-# Ensure the directory for storing files exists
-os.makedirs("files", exist_ok=True)    
+import primitives.speck as speck
+import visualisations.visualisations as vis
 
-# Generate Python and C code files
-imp.generate_implementation(cipher,"files/" + cipher.name + ".py", "python")
-imp.generate_implementation(cipher,"files/" + cipher.name + "_unrolled.py", "python", True)
-imp.generate_implementation(cipher,"files/" + cipher.name + ".c", "c")
-imp.generate_implementation(cipher,"files/" + cipher.name + "_unrolled.c", "c", True)
+cipher = speck.SPECK_PERMUTATION(r=2, version=32)   # 2 rounds for a compact figure
+
+vis.generate_figure(cipher, f"files/{cipher.name}.pdf")
 ```
 
-3. Generate a visual representation(PDF diagram) of the primitive structure.
-```
-vis.generate_figure(cipher,"files/" + cipher.name + ".pdf")
-```
+The figure is written to `files/` as a PDF.
 
-4. Import the generated Python code and execute the cipher with test inputs to verify correctness.
-```python
-import files.SPECK32_64 as SPECK
-import files.SPECK32_64_unrolled as SPECK_unrolled
+## Search for trails
 
-# set plaintext and key
-plaintext = [0x6574, 0x694c]
-key = [0x1918, 0x1110, 0x0908, 0x0100]
-ciphertext = [0x0, 0x0]
+### Example 3: MILP-based search for differential trails
 
-# test of the standard python implementation
-SPECK.SPECK32_64(plaintext, key, ciphertext)
-print('ciphertext', str([hex(i) for i in ciphertext])) # ciphertext ['0xa868', '0x42f2']
-
-# test of the unrolled python implementation
-SPECK_unrolled.SPECK32_64(plaintext, key, ciphertext)
-print('ciphertext', str([hex(i) for i in ciphertext])) # ciphertext ['0xa868', '0x42f2']
-```
-After running the standard and unrolled implementations, the output should display identical ciphertext for the same test vectors.
-
----
-## Automated Cryptanalysis against Differential Attacks
-Take Speck block cipher as an example, we demonstrate the search for the best differential trail of r-round SPECK by using MILP- and SAT-based methods.
+Build an MILP model for the best differential trail and solve it with an MILP solver.
 
 ```python
-import attacks.attacks as attacks 
+import primitives.speck as speck
+import attacks.attacks as attacks
 
-r = 5
-p_bitsize, word_size = 32, 16
-my_input, my_output = [var.Variable(word_size,ID="in"+str(i)) for i in range(2)], [var.Variable(word_size,ID="out"+str(i)) for i in range(2)]
-cipher = speck.Speck_permutation(f"SPECK{p_bitsize}_PERM", p_bitsize, my_input, my_output, nbr_rounds=r)
-    
+cipher = speck.SPECK_PERMUTATION(r=5, version=32)   # 5 rounds for a fast search
 
-# TEST 1: Search for the best differential trail of r-round SPECK by solving MILP models
-sol_list, obj_list = attacks.diff_attacks(cipher, model_type="milp")
-print(f"the optimal solution:\n{sol_list[0]}\n the objective value: {obj_list[0]}")
-
-# TEST 2: Search for the best differential trail of r-round SPECK by solving SAT models
-sol_list, obj_list, variable_map = attacks.diff_attacks(cipher, model_type="sat")
-print(f"the optimal solution:\n{sol_list[0]}\n variablemap in sat:\n{variable_map}\nthe objective value: {obj_list[0]}")
+trails = attacks.diff_attacks(
+    cipher,
+    goal="DIFFERENTIALPATH_PROB",    # default: best differential trail (max probability)
+    constraints=["INPUT_NOT_ZERO"],  # default: remove the trivial all-zero trail
+    objective_target="OPTIMAL",      # default: minimize the trail weight
+    config_model=None,               # default: MILP model
+    config_solver=None,              # default: MILP solver (Gurobi)
+    show_mode=0,                     # default: print the first and last round of the trail
+)
 ```
+
+The generated model and the solution’s `.txt' and `.json' files are written to files/.
+
+<details>
+<summary>Expected output</summary>
+
+```text
+[INFO] Found 1 solution from Gurobi.
+--- solving_time(s) ---: 5.13
+========== Trail ==========
+Type: differential (hexadecimal)
+Cipher: 5_round_SPECK32_PERM
+Show Mode: First Layer of First and Last Round.
+######## Input: ########
+IN_: 02110a04
+######## Function: PERMUTATION ########
+Round 1:
+Layer 0: 02110a04
+Round 5:
+Layer 0: 81008102
+######## Output: ########
+OUT_: 8000840a
+
+Total Weight: 9.0
+rounds_diff_weight: [4.0, 2.0, 0.0, 1.0, 2.0]
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+</details>
+
+### Example 4: SAT-based search for differential trails
+
+Build a SAT model for the best differential trail and solve it with a SAT solver.
+
+```python
+import primitives.speck as speck
+import attacks.attacks as attacks
+
+cipher = speck.SPECK_PERMUTATION(r=5, version=32)   # 5 rounds for a fast search
+
+trails = attacks.diff_attacks(
+    cipher,
+    goal="DIFFERENTIALPATH_PROB",        # default: best differential trail (max probability)
+    constraints=["INPUT_NOT_ZERO"],      # default: remove the trivial all-zero trail
+    objective_target="OPTIMAL",          # default: minimize the trail weight
+    config_model={"model_type": "sat"},  # switch to a SAT model
+    config_solver=None,                  # default: SAT solver via PySAT
+    show_mode=0,                         # default: print the first and last round of the trail
+)
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+<details>
+<summary>Expected output</summary>
+
+```text
+[INFO] Current SAT objective value:  0
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  1
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  2
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  3
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  4
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  5
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  6
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  7
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  8
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  9
+[INFO] Found 1 solution(s) from PySAT.
+--- solving_time(s) ---: 0.2
+========== Trail ==========
+Type: differential (hexadecimal)
+Cipher: 5_round_SPECK32_PERM
+Show Mode: First Layer of First and Last Round.
+######## Input: ########
+IN_: 28000010
+######## Function: PERMUTATION ########
+Round 1:
+Layer 0: 28000010
+Round 5:
+Layer 0: 8000840a
+######## Output: ########
+OUT_: 850a9520
+
+Total Weight: 9
+rounds_diff_weight: [2, 0, 1, 2, 4]
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+</details>
+
+### Example 5: MILP-based search for linear trails
+
+Build an MILP model for the best linear trail and solve it with an MILP solver.
+
+```python
+import primitives.speck as speck
+import attacks.attacks as attacks
+
+cipher = speck.SPECK_PERMUTATION(r=5, version=32)   # 5 rounds for a fast search
+
+trails = attacks.linear_attacks(
+    cipher,
+    goal="LINEARPATH_CORR",          # default: best linear trail (max correlation)
+    constraints=["INPUT_NOT_ZERO"],  # default: remove the trivial all-zero trail
+    objective_target="OPTIMAL",      # default: minimize the trail weight
+    config_model=None,               # default: MILP model
+    config_solver=None,              # default: MILP solver (Gurobi)
+    show_mode=0,                     # default: print the first and last round of the trail
+)
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+<details>
+<summary>Expected output</summary>
+
+```text
+[INFO] Found 1 solution from Gurobi.
+--- solving_time(s) ---: 1.43
+========== Trail ==========
+Type: linear (hexadecimal)
+Cipher: 5_round_SPECK32_PERM
+Show Mode: First Layer of First and Last Round.
+######## Input: ########
+IN_: 1000062f
+######## Function: PERMUTATION ########
+Round 1:
+Layer 0: 1000062f
+Round 5:
+Layer 0: 00800080
+######## Output: ########
+OUT_: 02050204
+
+Total Weight: 5.0
+rounds_linear_weight: [1.0, 2.0, 2.0, 0.0, 0.0]
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+</details>
+
+### Example 6: SAT-based search for linear trails
+
+Build a SAT model for the best linear trail and solve it with a SAT solver.
+
+```python
+import primitives.speck as speck
+import attacks.attacks as attacks
+
+cipher = speck.SPECK_PERMUTATION(r=5, version=32)   # 5 rounds for a fast search
+
+trails = attacks.linear_attacks(
+    cipher,
+    goal="LINEARPATH_CORR",              # default: best linear trail (max correlation)
+    constraints=["INPUT_NOT_ZERO"],      # default: remove the trivial all-zero trail
+    objective_target="OPTIMAL",          # default: minimize the trail weight
+    config_model={"model_type": "sat"},  # switch to a SAT model
+    config_solver=None,                  # default: SAT solver via PySAT
+    show_mode=0,                         # default: print the first and last round of the trail
+)
+```
+
+The generated model and the solution's `.txt` and `.json` files are written to `files/`.
+
+<details>
+<summary>Expected output</summary>
+
+```text
+[INFO] Current SAT objective value:  0
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  1
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  2
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  3
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  4
+[INFO] Found 0 solution(s) from PySAT.
+[INFO] Current SAT objective value:  5
+[INFO] Found 1 solution(s) from PySAT.
+--- solving_time(s) ---: 0.21
+========== Trail ==========
+Type: linear (hexadecimal)
+Cipher: 5_round_SPECK32_PERM
+Show Mode: First Layer of First and Last Round.
+######## Input: ########
+IN_: 1800062a
+######## Function: PERMUTATION ########
+Round 1:
+Layer 0: 1800062a
+Round 5:
+Layer 0: 00800080
+######## Output: ########
+OUT_: 02050204
+
+Total Weight: 5
+rounds_linear_weight: [1, 2, 2, 0, 0]
+```
+
+</details>
