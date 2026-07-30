@@ -104,6 +104,22 @@ plt.title('Simple Line Plot')
 plt.show()  # Display the figure.
 ```
 
+### 4. **psutil**  [OPTIONAL]  
+
+psutil is a cross-platform library for process and system monitoring. OCP uses it to record runtime information (CPU usage, number of threads, peak memory, and platform details) while building or solving models. It is only needed if you want these runtime statistics; OCP runs without it otherwise.
+
+*Recommended version: psutil=7.2.2*
+
+**Installation Command:**
+
+```bash
+conda install -c conda-forge psutil
+# if this fails, use pip:
+pip install psutil
+```
+
+For more details, see the [psutil documentation](https://psutil.readthedocs.io/).
+
 
 ## Step 4. Install MILP Solvers [OPTIONAL]
 
